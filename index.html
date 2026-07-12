@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ember Rentals — Luxury Stays Across Pakistan</title>
+<meta name="description" content="Ember Rentals — Pakistan's finest collection of luxury apartments, penthouses, resorts, glamps, and farmhouses. Handpicked stays, exceptional hospitality." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="icon" href="https://i.postimg.cc/sx8ZwDn9/favicon.png"  />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #08080a;
+    --bg-soft: #111013;
+    --panel: rgba(255,255,255,0.035);
+    --panel-strong: rgba(20,18,15,0.86);
+    --line: rgba(232,206,143,0.14);
+    --line-strong: rgba(232,206,143,0.3);
+    --ink: #f4efe3;
+    --muted: #a79a82;
+    --muted-soft: #7d7261;
+    --gold: #c9a24e;
+    --gold-2: #e8ce8f;
+    --gold-deep: #8a6423;
+    --shadow: 0 24px 60px rgba(0,0,0,0.45);
+    --radius: 22px;
+    --radius-sm: 14px;
+    --serif: 'Cormorant Garamond', serif;
+    --sans: 'Inter', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    font-weight: 300;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  
+  /* Skip to content for accessibility */
+  .skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--gold);
+    color: var(--bg);
+    padding: 8px;
+    z-index: 100;
+    transition: top 0.3s;
+  }
+  .skip-link:focus {
+    top: 0;
+  }
+
+  img, video { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; margin: 0; padding: 0; }
+
+  /* Premium focus states */
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .wrap { width: min(1180px, calc(100% - 2.5rem)); margin: 0 auto; }
+
+  /* ── signature: ember divider ── */
+  .ember-divider {
+    display: flex; align-items: center; gap: 0.7rem;
+    width: 100%; max-width: 220px; margin: 1.4rem 0 2.6rem;
+  }
+  .ember-divider::before, .ember-divider::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-deep));
+  }
+  .ember-divider::after { background: linear-gradient(90deg, var(--gold-deep), transparent); }
+  .ember-divider span {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold-2);
+    box-shadow: 0 0 0 4px rgba(201,162,78,0.18), 0 0 14px rgba(232,206,143,0.7);
+    flex-shrink: 0;
+  }
+  .centered .ember-divider { margin-left: auto; margin-right: auto; }
+
+  /* ── nav ── */
+  header.topbar { 
+    position: fixed; 
+    inset: 0 0 auto 0; 
+    z-index: 50; 
+    padding: 1.1rem 1.5rem; 
+  }
+ 
+  .nav-pill {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 0.7rem 0.9rem;
+    background: rgba(8,8,10,0.82);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow);
+  }
+  .brand { display: flex; align-items: center; gap: 0.7rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; font-size: 0.85rem; }
+  .brand-mark {
+    width: 70px; height: 70px; border-radius: 50%; flex-shrink: 0;
+    display: grid; place-items: center; color: var(--bg);
+  }
+  .nav-links { display: flex; gap: 1.6rem; font-size: 0.86rem; color: var(--muted); }
+  .nav-links a { transition: color 0.2s; position: relative; }
+  .nav-links a::after {
+    content: ''; position: absolute; left: 0; bottom: -6px; width: 0; height: 2px;
+    background: var(--gold); transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--gold-2); }
+  .nav-links a:hover::after { width: 100%; }
+  
+  .nav-cta {
+    display: none; padding: 0.6rem 1.3rem; border-radius: 999px; font-size: 0.8rem;
+    letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600;
+    background: linear-gradient(135deg, var(--gold), var(--gold-2)); color: var(--bg);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(201,162,78,0.3); }
+
+  .nav-toggle {
+    display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid var(--line); background: rgba(255,255,255,0.04); color: var(--ink); cursor: pointer; flex-shrink: 0;
+  }
+  
+  /* Smooth mobile menu */
+  .mobile-menu {
+    position: fixed; top: 78px; left: 1.25rem; right: 1.25rem; z-index: 49;
+    background: rgba(8,8,10,0.96); border: 1px solid var(--line); border-radius: 20px;
+    backdrop-filter: blur(18px); box-shadow: var(--shadow);
+    max-height: 0; overflow: hidden; opacity: 0; visibility: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, visibility 0.3s, padding 0.3s ease;
+    padding: 0 0.5rem;
+  }
+  .mobile-menu.open {
+    max-height: 400px; opacity: 1; visibility: visible; padding: 0.5rem;
+  }
+  .mobile-menu a {
+    display: block; padding: 0.85rem 0.9rem; font-size: 0.95rem; color: var(--ink);
+    border-bottom: 1px solid var(--line); transition: color 0.2s, background 0.2s;
+  }
+  .mobile-menu a:last-child { border-bottom: none; }
+  .mobile-menu a:hover { color: var(--gold-2); background: rgba(255,255,255,0.02); }
+  
+  /* ── hero ── */
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; }
+  .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: saturate(0.85) brightness(0.55); }
+  .hero::before {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(8,8,10,0.55) 0%, rgba(8,8,10,0.35) 45%, rgba(8,8,10,0.95) 100%);
+  }
+  /* Subtle ember glow at the bottom */
+  .hero::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 50%; z-index: -1;
+    background: radial-gradient(circle at 50% 100%, rgba(201,162,78,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  
+  .hero-inner { width: 100%; padding: 9rem 0 2.6rem; display: grid; gap: 1.3rem; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem; width: fit-content;
+    padding: 0.5rem 0.9rem; border: 1px solid var(--line-strong); border-radius: 999px;
+    font-size: 0.76rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-2);
+    background: rgba(8,8,10,0.35); backdrop-filter: blur(6px);
+  }
+  h1, h2, h3 { font-family: var(--serif); margin: 0; font-weight: 600; }
+  h1 { font-size: clamp(2.5rem, 6vw, 4.8rem); line-height: 1; max-width: 800px; }
+  
+  /* Gradient text for italics */
+  h1 em, h2 em { 
+    font-style: italic; font-weight: 500; 
+    background: linear-gradient(135deg, var(--gold-2), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  
+  .hero p.lead { color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.2rem); max-width: 640px; margin: 0; }
+
+  .btn-row { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 0.3rem; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    padding: 0.95rem 1.6rem; border-radius: 999px; font-weight: 600; font-size: 0.88rem;
+    letter-spacing: 0.03em; border: 1px solid transparent; cursor: pointer; 
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-gold { color: var(--bg); background: linear-gradient(135deg, var(--gold), var(--gold-2)); box-shadow: 0 14px 32px rgba(201,162,78,0.28); }
+  .btn-gold:hover { box-shadow: 0 18px 40px rgba(201,162,78,0.4); }
+  .btn-ghost { color: var(--ink); background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.18); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); }
+
+  /* booking bar */
+  .booking {
+    margin-top: 0.6rem; padding: 1.1rem; border-radius: var(--radius);
+    background: rgba(8,8,10,0.72); border: 1px solid var(--line); backdrop-filter: blur(20px); box-shadow: var(--shadow);
+    display: grid; gap: 0.8rem;
+  }
+  .booking-grid { display: grid; gap: 0.8rem; grid-template-columns: 1fr; }
+  .field { 
+    display: flex; flex-direction: column; gap: 0.35rem; padding: 0.75rem 0.9rem; border-radius: 14px; 
+    background: rgba(255,255,255,0.04); border: 1px solid var(--line); min-width: 0;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .field:hover, .field:focus-within { border-color: var(--line-strong); background: rgba(255,255,255,0.06); }
+  .field label { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-2); }
+  
+  .field input, .field select { 
+    background: transparent; border: none; color: var(--ink); font: inherit; padding: 0; outline: none; width: 100%; min-width: 0; 
+  }
+  
+  /* Custom select arrow */
+  .field select {
+    appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c9a24e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 0.5rem center; padding-right: 2rem;
+  }
+  .field select option { background: var(--bg-soft); color: var(--ink); }
+  
+  .search-btn { 
+    border: none; border-radius: 14px; padding: 0.95rem; font-weight: 700; letter-spacing: 0.05em; 
+    text-transform: uppercase; font-size: 0.85rem; background: linear-gradient(135deg, var(--gold), var(--gold-2)); 
+    color: var(--bg); cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .search-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(201,162,78,0.3); }
+
+  .trust-row { display: grid; gap: 0.7rem; margin-top: 0.6rem; grid-template-columns: 1fr; }
+  .trust-item { display: flex; align-items: center; gap: 0.55rem; font-size: 0.86rem; color: var(--gold-2); padding: 0.5rem 0.8rem; border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid var(--line); width: fit-content; }
+  .trust-item svg { width: 15px; height: 15px; stroke: var(--gold-2); fill: none; stroke-width: 1.6; flex-shrink: 0; }
+
+  /* ── sections base ── */
+  section { padding: clamp(3rem, 7vw, 5.5rem) 0; position: relative; }
+  .section-head { max-width: 680px; margin-bottom: 1rem; }
+  .pill-label { font-size: 0.78rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  h2 { font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.08; }
+  .section-head p { color: var(--muted); font-size: 1rem; margin: 0; max-width: 560px; }
+  .centered { text-align: center; }
+  .centered.section-head { margin-left: auto; margin-right: auto; }
+  .centered p { margin-left: auto; margin-right: auto; }
+
+  section.alt { background: var(--bg-soft); }
+
+  /* card shared base with glow effect */
+  .card {
+    background: var(--panel-strong); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); overflow: hidden; 
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card:hover { 
+    transform: translateY(-6px); 
+    border-color: var(--line-strong); 
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(232,206,143,0.2), 0 0 30px rgba(201,162,78,0.1);
+  }
+
+  /* destinations */
+  .dest-grid { display: grid; gap: 1.1rem; grid-template-columns: 1fr; margin-top: 2.4rem; }
+  .dest-card { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/5; border: 1px solid var(--line); cursor: pointer; }
+  .dest-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  .dest-card:hover img { transform: scale(1.08); }
+  .dest-overlay {
+    position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 1.3rem; background: linear-gradient(180deg, transparent 30%, rgba(8,8,10,0.95) 100%);
+  }
+  .dest-overlay h3 { font-size: 1.4rem; margin-bottom: 0.2rem; }
+  .dest-overlay span { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .dest-btn {
+    margin-top: 0.8rem; align-self: flex-start; padding: 0.5rem 1.1rem; border-radius: 999px;
+    font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    background: linear-gradient(135deg, var(--gold), var(--gold-2)); color: var(--bg);
+    opacity: 0; transform: translateY(8px); transition: all 0.3s ease;
+  }
+  .dest-card:hover .dest-btn { opacity: 1; transform: translateY(0); }
+
+  /* properties */
+  .prop-grid { display: grid; gap: 1.3rem; grid-template-columns: 1fr; margin-top: 2.4rem; }
+  .prop-media { aspect-ratio: 4/3; overflow: hidden; }
+  .prop-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  .card:hover .prop-media img { transform: scale(1.05); }
+  .prop-body { padding: 1.3rem 1.4rem 1.5rem; display: grid; gap: 0.6rem; }
+  .prop-title { font-size: 1.1rem; font-weight: 600; color: var(--ink); }
+  .prop-price { color: var(--gold); font-weight: 600; font-size: 0.9rem; }
+  .prop-desc { color: var(--muted); font-size: 0.9rem; margin: 0; }
+  .prop-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.2rem; }
+  .prop-tags span {
+    font-size: 0.72rem; padding: 0.3rem 0.65rem; border-radius: 999px;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--line); color: var(--muted);
+  }
+
+  /* amenities */
+  .amenity-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 2.4rem; }
+  .amenity-card { padding: 1.6rem 1.4rem 1.7rem; text-align: left; }
+  .icon-badge {
+    width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center;
+    background: rgba(201,162,78,0.12); font-size: 1.2rem; margin-bottom: 0.7rem;
+  }
+  .amenity-card h3 { font-size: 1.05rem; margin-bottom: 0.35rem; }
+  .amenity-card p { color: var(--muted); font-size: 0.88rem; margin: 0; }
+
+  /* about + stats */
+  .about-grid { display: grid; gap: 2.6rem; align-items: center; grid-template-columns: 1fr; }
+  .about-media { position: relative; }
+  .about-media img { width: 100%; height: 340px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); }
+  .about-badge {
+    position: absolute; bottom: -1.3rem; left: 1.3rem; padding: 0.9rem 1.2rem; border-radius: 16px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-2)); color: var(--bg); text-align: center;
+    box-shadow: 0 14px 30px rgba(201,162,78,0.3);
+  }
+  .about-badge strong { display: block; font-family: var(--serif); font-size: 1.8rem; line-height: 1; }
+  .about-badge span { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; }
+  .about-copy p { color: var(--muted); font-size: 0.97rem; margin: 0 0 1.1rem; }
+
+  .stats-grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); margin-top: 3rem; }
+  .stat { text-align: center; padding: 1.3rem 0.6rem; border-radius: 18px; border: 1px solid var(--line); background: rgba(255,255,255,0.03); }
+  .stat strong { display: block; font-family: var(--serif); font-size: clamp(1.7rem, 4vw, 2.4rem); color: var(--gold-2); line-height: 1; overflow-wrap: break-word; }
+  .stat span { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+  /* leadership */
+  .leader-grid { display: grid; gap: 1.4rem; grid-template-columns: 1fr; margin-top: 2.4rem; }
+  .leader-card { padding: 2.3rem 1.7rem 1.9rem; text-align: center; display: flex; flex-direction: column; align-items: center; position: relative; }
+  .leader-card::before {
+    content: ''; position: absolute; top: 0; left: 12%; right: 12%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .leader-avatar {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 1.1rem;
+
+    background: linear-gradient(135deg, var(--gold), var(--gold-2));
+    box-shadow:
+        0 0 0 4px rgba(201,162,78,.12),
+        0 16px 34px rgba(201,162,78,.22);
+
+    padding: 4px;
+  }
+  .leader-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    /* Move image upward */
+    object-position: center 50%;
+}
+  .leader-role { color: var(--gold); font-size: 0.76rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.35rem; }
+  .leader-name { font-size: 1.6rem; margin-bottom: 1rem; }
+  .leader-bio { position: relative; color: var(--muted); font-style: italic; font-size: 0.93rem; line-height: 1.7; max-width: 270px; margin: 0 0 1.4rem; }
+  .leader-bio::before { content: '\201C'; color: var(--gold); font-style: normal; margin-right: 0.1rem; }
+  .leader-bio::after { content: '\201D'; color: var(--gold); font-style: normal; margin-left: 0.1rem; }
+  .leader-ig {
+    margin-top: auto; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.3rem;
+    border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.04);
+    font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; transition: all 0.25s ease;
+  }
+  .leader-ig:hover { border-color: var(--gold); color: var(--gold-2); background: rgba(201,162,78,0.1); transform: translateY(-2px); }
+
+  /* gallery */
+  .gallery { display: grid; gap: 0.8rem; grid-template-columns: repeat(2, 1fr); margin-top: 2.4rem; }
+  .g-item { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); cursor: zoom-in; min-height: 140px; }
+  .g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+  .g-item:hover img { transform: scale(1.06); }
+  .g-item .cap {
+    position: absolute; left: 0.7rem; bottom: 0.7rem; padding: 0.4rem 0.7rem; border-radius: 999px;
+    font-size: 0.7rem; background: rgba(8,8,10,0.6); backdrop-filter: blur(6px); color: var(--ink);
+  }
+  .lightbox { display: none; position: fixed; inset: 0; z-index: 80; background: rgba(4,4,5,0.92); backdrop-filter: blur(10px); align-items: center; justify-content: center; padding: 1.2rem; }
+  .lightbox.open { display: flex; }
+  .lightbox img { width: min(880px, 100%); max-height: 84vh; object-fit: cover; border-radius: 18px; border: 1px solid var(--line-strong); }
+  .lightbox-close { position: absolute; top: 1.4rem; right: 1.4rem; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line-strong); background: rgba(255,255,255,0.05); color: var(--gold-2); font-size: 1.2rem; cursor: pointer; }
+
+  /* reviews */
+  .review-wrap { max-width: 700px; margin: 2.4rem auto 0; position: relative; overflow: hidden; }
+  .review-track { display: flex; transition: transform 0.5s ease; }
+  .review-slide { min-width: 100%; padding: 0 0.3rem; }
+  .review-card { padding: 2.2rem 1.7rem; text-align: center; }
+  .stars { color: var(--gold); letter-spacing: 0.2em; margin-bottom: 0.9rem; }
+  .review-text { font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--ink); margin: 0 0 1.2rem; line-height: 1.6; }
+  .reviewer { display: flex; align-items: center; justify-content: center; gap: 0.7rem; }
+  .avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--gold-2)); color: var(--bg); display: grid; place-items: center; font-weight: 700; font-family: var(--serif); }
+  .reviewer-meta { text-align: left; font-size: 0.85rem; color: var(--muted); }
+  .reviewer-meta strong { color: var(--ink); display: block; }
+  .dots { display: flex; justify-content: center; gap: 0.5rem; margin-top: 1.4rem; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; border: none; background: rgba(255,255,255,0.2); cursor: pointer; transition: background 0.2s; }
+  .dot.active { background: var(--gold); transform: scale(1.2); }
+
+  /* occasions */
+  .occ-grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); margin-top: 2.4rem; }
+  .occ-card { padding: 1.5rem 1rem; text-align: center; }
+  .occ-icon { width: 42px; height: 42px; margin: 0 auto 0.7rem; border-radius: 50%; background: rgba(201,162,78,0.12); display: grid; place-items: center; font-size: 1.1rem; }
+  .occ-card span { font-size: 0.86rem; color: var(--ink); }
+
+  /* reasons */
+  .reason-grid { display: grid; gap: 0.9rem; grid-template-columns: 1fr; margin-top: 2.4rem; }
+  .reason-item { display: flex; align-items: flex-start; gap: 0.8rem; padding: 1.1rem; border-radius: 16px; border: 1px solid var(--line); background: rgba(255,255,255,0.02); }
+  .reason-item svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 1.7; flex-shrink: 0; margin-top: 0.1rem; }
+  .reason-item strong { display: block; font-size: 0.95rem; color: var(--ink); margin-bottom: 0.2rem; }
+  .reason-item p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+
+  /* faq */
+  .faq-list { max-width: 720px; margin: 2.4rem auto 0; display: grid; gap: 0.7rem; }
+  .faq-item { border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.2rem; background: rgba(255,255,255,0.02); }
+  .faq-item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 500; font-size: 0.98rem; color: var(--ink); }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; color: var(--gold); font-size: 1.3rem; transition: transform 0.25s ease; margin-left: 1rem; }
+  .faq-item[open] summary::after { transform: rotate(45deg); }
+  .faq-item p { color: var(--muted); font-size: 0.9rem; margin: 0.8rem 0 0; }
+
+  /* final cta */
+  .final-cta { position: relative; text-align: center; padding: clamp(4rem, 10vw, 7rem) 0; overflow: hidden; }
+  .final-cta::before {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(8,8,10,0.82), rgba(8,8,10,0.9)), url('https://images.unsplash.com/photo-1602002418082-a4443e081dd1?auto=format&fit=crop&w=1600&q=80') center/cover;
+  }
+  .final-cta .btn-row { justify-content: center; margin-top: 1.6rem; }
+  .final-cta p { color: var(--muted); max-width: 520px; margin: 0 auto; }
+
+  /* footer */
+  footer { background: var(--bg-soft); border-top: 1px solid var(--line); padding-top: clamp(3rem, 6vw, 4.5rem); }
+  .footer-top { display: grid; gap: 2.4rem; grid-template-columns: 1fr; padding-bottom: 2.6rem; }
+  .footer-brand p { color: var(--muted); font-size: 0.92rem; margin: 1rem 0 1.4rem; max-width: 300px; }
+  .footer-social { display: flex; gap: 0.6rem; }
+  .footer-social a { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; background: rgba(255,255,255,0.03); transition: all 0.2s ease; }
+  .footer-social a:hover { border-color: var(--gold); color: var(--gold-2); transform: translateY(-2px); }
+  .footer-col h4 { font-family: var(--serif); font-size: 1.05rem; margin: 0 0 1rem; }
+  .footer-col ul { display: grid; gap: 0.65rem; }
+  .footer-col ul li a { color: var(--muted); font-size: 0.9rem; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--gold-2); }
+  .footer-contact li { display: flex; align-items: flex-start; gap: 0.55rem; color: var(--muted); font-size: 0.9rem; }
+  .footer-contact li svg { color: var(--gold); flex-shrink: 0; margin-top: 0.2rem; }
+  .footer-contact a { color: var(--muted); }
+  .footer-contact a:hover { color: var(--gold-2); }
+  .footer-bottom {
+    border-top: 1px solid var(--line); padding: 1.3rem 0 1.6rem; display: flex; flex-wrap: wrap;
+    gap: 0.8rem 1.3rem; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--muted);
+  }
+  .footer-legal { display: flex; gap: 1.1rem; flex-wrap: wrap; }
+  .footer-legal a:hover { color: var(--gold-2); }
+
+  /* floating contact */
+  .quick-contact { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 45; display: flex; flex-direction: column; gap: 0.65rem; }
+  .quick-contact a {
+    width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; color: var(--bg);
+    background: linear-gradient(135deg, var(--gold), var(--gold-2));
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.3), 0 10px 26px rgba(201,162,78,0.3);
+    transition: transform 0.25s ease;
+  }
+  .quick-contact a:hover { transform: translateY(-3px) scale(1.05); }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  section[id] { scroll-margin-top: 96px; }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #090909; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(var(--gold), var(--gold-2)); border-radius: 20px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gold-2); }
+
+  /* ── responsive ── */
+  
+  /* ULTRA-SMALL DEVICES (320px–374px) — iPhone SE, Z Fold inner */
+  @media (max-width: 374px) {
+    .wrap, .container, .hero-inner { padding-left: 1rem; padding-right: 1rem; }
+    
+    h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); }
+    h2 { font-size: clamp(1.4rem, 3.5vw, 2rem); }
+    .hero p.lead { font-size: 0.9rem; }
+    
+    .nav-pill { gap: 0.5rem; padding: 0.5rem 0.6rem; }
+    .brand { gap: 0.4rem; font-size: 0.72rem; }
+    .brand-mark { width: 56px; height: 56px; }
+    .nav-cta { display: none !important; }
+    .nav-toggle { width: 36px; height: 36px; }
+    
+    .booking { padding: 0.8rem; margin-top: 0.4rem; }
+    .booking-grid { gap: 0.6rem; grid-template-columns: 1fr; }
+    .field { padding: 0.6rem 0.7rem; gap: 0.25rem; }
+    .field label { font-size: 0.65rem; }
+    .search-btn { padding: 0.8rem; font-size: 0.75rem; }
+    
+    .btn { padding: 0.8rem 1.2rem; font-size: 0.75rem; min-height: 44px; }
+    .btn-row { gap: 0.6rem; margin-top: 0.2rem; }
+    
+    .eyebrow { font-size: 0.68rem; padding: 0.4rem 0.7rem; }
+    .ember-divider { max-width: 160px; margin: 1rem 0 1.8rem; }
+    
+    .hero-inner { padding: 6rem 0 2rem; gap: 1rem; }
+    .trust-row { gap: 0.5rem; grid-template-columns: 1fr; }
+    .trust-item { font-size: 0.75rem; padding: 0.4rem 0.6rem; }
+    .trust-item svg { width: 12px; height: 12px; }
+    
+    section { padding: clamp(2rem, 5vw, 3.5rem) 0; }
+    .section-head { margin-bottom: 0.8rem; }
+    .pill-label { font-size: 0.7rem; }
+    .section-head p { font-size: 0.9rem; }
+    
+    .dest-grid { gap: 0.9rem; }
+    .dest-overlay { padding: 1rem; }
+    .dest-overlay h3 { font-size: 1.1rem; }
+    .dest-btn { font-size: 0.65rem; padding: 0.4rem 0.9rem; }
+    
+    .prop-grid { gap: 1rem; }
+    .prop-body { padding: 1rem; }
+    .prop-title { font-size: 0.95rem; }
+    .prop-price { font-size: 0.8rem; }
+    .prop-desc { font-size: 0.8rem; }
+    .prop-tags span { font-size: 0.65rem; padding: 0.25rem 0.55rem; }
+    
+    .amenity-grid { gap: 0.8rem; }
+    .amenity-card { padding: 1.2rem 1rem; }
+    .icon-badge { width: 40px; height: 40px; font-size: 1rem; }
+    .amenity-card h3 { font-size: 0.95rem; }
+    .amenity-card p { font-size: 0.8rem; }
+    
+    .about-grid { gap: 2rem; }
+    .about-media img { height: 260px; }
+    .about-badge { padding: 0.7rem 1rem; bottom: -1rem; left: 1rem; }
+    .about-badge strong { font-size: 1.4rem; }
+    .about-badge span { font-size: 0.55rem; }
+    .about-copy p { font-size: 0.9rem; }
+    
+    .stats-grid { gap: 0.8rem; grid-template-columns: repeat(2, 1fr); }
+    .stat { padding: 1rem 0.5rem; }
+    .stat strong { font-size: clamp(1.3rem, 3vw, 1.8rem); }
+    .stat span { font-size: 0.65rem; }
+    
+    .leader-grid { gap: 1rem; }
+    .leader-card { padding: 1.6rem 1.2rem 1.3rem; }
+    .leader-avatar { width: 80px; height: 80px; font-size: 1.8rem; margin-bottom: 0.8rem; }
+    .leader-name { font-size: 1.2rem; }
+    .leader-bio { font-size: 0.85rem; max-width: 230px; }
+    .leader-ig { font-size: 0.7rem; padding: 0.5rem 1rem; }
+    
+    .gallery { gap: 0.6rem; grid-template-columns: repeat(2, 1fr); }
+    .g-item { min-height: 110px; }
+    .g-item .cap { font-size: 0.62rem; padding: 0.3rem 0.5rem; }
+    
+    .review-card { padding: 1.6rem 1.2rem; }
+    .review-text { font-size: 1rem; }
+    .stars { font-size: 0.9rem; }
+    .avatar { width: 36px; height: 36px; font-size: 0.85rem; }
+    .reviewer-meta { font-size: 0.75rem; }
+    
+    .occ-grid { gap: 0.8rem; grid-template-columns: repeat(2, 1fr); }
+    .occ-card { padding: 1.2rem 0.8rem; }
+    .occ-icon { width: 36px; height: 36px; font-size: 0.95rem; }
+    .occ-card span { font-size: 0.78rem; }
+    
+    .reason-item { gap: 0.6rem; padding: 0.9rem; }
+    .reason-item svg { width: 16px; height: 16px; }
+    .reason-item strong { font-size: 0.9rem; }
+    .reason-item p { font-size: 0.78rem; }
+    
+    .faq-item { padding: 0.8rem 1rem; }
+    .faq-item summary { font-size: 0.9rem; }
+    .faq-item p { font-size: 0.85rem; }
+    
+    .final-cta { padding: clamp(2.5rem, 7vw, 4rem) 0; }
+    .final-cta h2 { font-size: clamp(1.4rem, 3.5vw, 2rem); }
+    
+    footer { padding-top: 2rem; }
+    .footer-brand p { font-size: 0.85rem; }
+    .footer-col h4 { font-size: 0.95rem; }
+    .footer-col ul li a { font-size: 0.8rem; }
+    .footer-bottom { font-size: 0.75rem; flex-direction: column; gap: 0.6rem; }
+    
+    .quick-contact a { width: 44px; height: 44px; }
+    .quick-contact a svg { width: 18px; height: 18px; }
+  }
+
+  @media (min-width: 375px) and (max-width: 640px) {
+    .wrap, .container, .hero-inner { padding-left: 1.5rem; padding-right: 1.5rem; }
+    
+    .dest-grid { grid-template-columns: 1fr; }
+    .prop-grid { grid-template-columns: 1fr; }
+    .amenity-grid { grid-template-columns: 1fr; }
+    .booking-grid { grid-template-columns: 1fr; }
+    .trust-row { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .leader-grid { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+    .occ-grid { grid-template-columns: repeat(2, 1fr); }
+    .reason-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+  }
+  
+  @media (min-width: 640px) {
+    .dest-grid { grid-template-columns: repeat(2, 1fr); }
+    .prop-grid { grid-template-columns: repeat(2, 1fr); }
+    .amenity-grid { grid-template-columns: repeat(2, 1fr); }
+    .booking-grid { grid-template-columns: repeat(2, 1fr); }
+    .trust-row { grid-template-columns: repeat(2, 1fr); }
+    .stats-grid { grid-template-columns: repeat(4, 1fr); }
+    .leader-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery { grid-template-columns: repeat(3, 1fr); }
+    .occ-grid { grid-template-columns: repeat(3, 1fr); }
+    .reason-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-top { grid-template-columns: 1.3fr 1fr 1fr; }
+    .about-grid { grid-template-columns: 1fr 1fr; }
+  }
+  
+  @media (min-width: 900px) {
+    .nav-cta { display: inline-flex; }
+    .nav-toggle { display: none; }
+    .dest-grid { grid-template-columns: repeat(3, 1fr); }
+    .prop-grid { grid-template-columns: repeat(3, 1fr); }
+    .amenity-grid { grid-template-columns: repeat(3, 1fr); }
+    .booking-grid { grid-template-columns: repeat(5, 1fr); align-items: end; }
+    .occ-grid { grid-template-columns: repeat(4, 1fr); }
+    .footer-top { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+  }
+  
+  @media (max-width: 899px) {
+    .nav-links { display: none; }
+  }
+  @media (min-width: 376px) {
+.wrap, .container, .hero-inner {
+  padding-left: 2rem;
+  padding-right: 2rem;
+    }
+  }
+  option{
+    background-color: #111013;
+    color: #7d7261;
+  }
+</style>
+</head>
+<body>
+
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="nav-pill">
+      <a href="#home" class="brand" aria-label="Ember Rentals home">
+        <span class="brand-mark" style=" background: url('https://i.postimg.cc/G3fr77Yj/Chat-GPT-Image-Jul-9-2026-01-58-40-AM.png') center/contain no-repeat;">
+        </span>
+        <span>Ember Rentals</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#destinations">Destinations</a>
+        <a href="#properties">Properties</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#inquiry">Inquiry</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#properties" class="nav-cta">Book Your Stay</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#destinations">Destinations</a>
+    <a href="#properties">Properties</a>
+    <a href="#leadership">Leadership</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#inquiry">Inquiry</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</header>
+
+<main id="main-content">
+<section class="hero" id="home">
+  <video autoplay muted loop playsinline poster="https://assets.mixkit.co/videos/4641/4641-thumb-360-0.jpg">
+    <source src="https://assets.mixkit.co/videos/4641/4641-360.mp4" type="video/mp4" />
+  </video>
+  <div class="wrap hero-inner">
+    <div class="eyebrow">Pakistan's Luxury Stay Collection</div>
+    <h1>Luxury stays, <em>curated</em> for unforgettable escapes.</h1>
+    <p class="lead">Handpicked apartments, penthouses, resorts, glamps, and farmhouses across Pakistan. Every stay chosen for comfort, privacy, and five-star hospitality.</p>
+    <div class="btn-row">
+      <a href="#properties" class="btn btn-gold">Book Your Stay</a>
+      <a href="#destinations" class="btn btn-ghost">Explore Properties</a>
+    </div>
+
+    <form class="booking" aria-label="Booking search">
+      <div class="booking-grid">
+        <div class="field">
+          <label for="destination">Destination</label>
+          <select id="destination">
+            <option>Islamabad</option>
+            <option>Rawalpindi</option>
+            <option>Lahore</option>
+            <option>Murree</option>
+            <option>Nathia Gali</option>
+            <option>Karachi</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="checkin">Check In</label>
+          <input id="checkin" type="date" />
+        </div>
+        <div class="field">
+          <label for="checkout">Check Out</label>
+          <input id="checkout" type="date" />
+        </div>
+        <div class="field">
+          <label for="guests">Guests</label>
+          <select id="guests">
+            <option>2 Guests</option>
+            <option>4 Guests</option>
+            <option>6 Guests</option>
+            <option>8+ Guests</option>
+          </select>
+        </div>
+        <button class="search-btn" type="submit">Search</button>
+      </div>
+    </form>
+
+    <div class="trust-row">
+      <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>4 Years of Hospitality Excellence</div>
+      <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>Luxury Handpicked Properties</div>
+      <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M12 2C8 6 6 9.5 6 13a6 6 0 0 0 12 0c0-3.5-2-7-6-11z"/></svg>Available Across Pakistan</div>
+      <div class="trust-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>Premium Guest Experience</div>
+    </div>
+  </div>
+</section>
+
+<section id="destinations" class="reveal">
+  <div class="wrap">
+    <div class="section-head centered">
+      <p class="pill-label">Explore Pakistan</p>
+      <h2>Luxury destinations <em>across Pakistan</em></h2>
+      <div class="ember-divider"><span></span></div>
+      <p>Stay in the country's most sought-after destinations, each with a handpicked selection of luxury accommodation.</p>
+    </div>
+    <div class="dest-grid">
+      <article class="dest-card">
+        <img src="https://images.unsplash.com/photo-1533619043865-3d7e4ecab4c1?auto=format&fit=crop&w=700&q=80" alt="Islamabad skyline" loading="lazy" decoding="async" />
+        <div class="dest-overlay"><h3>Islamabad</h3><span>Capital elegance</span><a class="dest-btn" href="#properties">Book Now</a></div>
+      </article>
+      <article class="dest-card">
+        <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=700&q=80" alt="Rawalpindi" loading="lazy" decoding="async" />
+        <div class="dest-overlay"><h3>Rawalpindi</h3><span>Twin city comfort</span><a class="dest-btn" href="#properties">Book Now</a></div>
+      </article>
+      <article class="dest-card">
+        <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=700&q=80" alt="Lahore architecture" loading="lazy" decoding="async" />
+        <div class="dest-overlay"><h3>Lahore</h3><span>Heritage &amp; style</span><a class="dest-btn" href="#properties">Book Now</a></div>
+      </article>
+      <article class="dest-card">
+        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=700&q=80" alt="Murree mountains" loading="lazy" decoding="async" />
+        <div class="dest-overlay"><h3>Murree</h3><span>Mountain escapes</span><a class="dest-btn" href="#properties">Book Now</a></div>
+      </article>
+      <article class="dest-card">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=700&q=80" alt="Nathia Gali forest" loading="lazy" decoding="async" />
+        <div class="dest-overlay"><h3>Nathia Gali</h3><span>Alpine retreats</span><a class="dest-btn" href="#properties">Book Now</a></div>
+      </article>
+      <article class="dest-card">
+        <img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=700&q=80" alt="Karachi coastline" loading="lazy" decoding="async" />
+        <div class="dest-overlay"><h3>Karachi</h3><span>Coastal luxury</span><a class="dest-btn" href="#properties">Book Now</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="properties" class="alt reveal">
+  <div class="wrap">
+    <div class="section-head centered">
+      <p class="pill-label">Our Luxury Collection</p>
+      <h2>Find your <em>perfect stay</em></h2>
+      <div class="ember-divider"><span></span></div>
+      <p>Categories of handpicked stays, each chosen for comfort, privacy, and unmistakable elegance.</p>
+    </div>
+    <!-- ⚠️  PROPERTIES LOADED DYNAMICALLY FROM GOOGLE SHEET
+         Live data source: https://api.sheetbest.com/sheets/d591ec86-b52d-4d32-9163-4e0b05115fa7
+         Falls back to hardcoded properties if API unavailable.
+         Update properties at: https://sheet.best (connect your Google Sheet)
+    -->
+    <div class="prop-grid" id="propGrid">
+      <!-- Dynamic properties will render here via JavaScript -->
+      <!-- 
+        FALLBACK HARDCODED PROPERTIES (below) will only show if fetch fails.
+        Structure: { title, price, desc, image, amenity1, amenity2, whatsappPhone }
+      -->
+    </div>
+  </div>
+</section>
+
+<section id="amenities" class="reveal">
+  <div class="wrap">
+    <div class="section-head centered">
+      <p class="pill-label">Premium Amenities</p>
+      <h2>Everything you need, <em>beyond expectation</em></h2>
+      <div class="ember-divider"><span></span></div>
+    </div>
+    <div class="amenity-grid">
+      <article class="card amenity-card"><div class="icon-badge">🏊</div><h3>Private Swimming Pools</h3><p>Refreshing, private, and beautifully integrated.</p></article>
+      <article class="card amenity-card"><div class="icon-badge">♨️</div><h3>Private Jacuzzi</h3><p>Warm, indulgent comfort for evenings and mornings.</p></article>
+      <article class="card amenity-card"><div class="icon-badge">🛏️</div><h3>Luxury Bedrooms</h3><p>Plush bedding and timeless, refined design.</p></article>
+      <article class="card amenity-card"><div class="icon-badge">🌄</div><h3>Panoramic Views</h3><p>Scenic outlooks framing every moment.</p></article>
+      <article class="card amenity-card"><div class="icon-badge">🏔️</div><h3>Mountain Landscapes</h3><p>Immersive terrain and dramatic backdrops.</p></article>
+      <article class="card amenity-card"><div class="icon-badge">🍽️</div><h3>Modern Kitchens</h3><p>Premium appliances for effortless dining.</p></article>
+      <article class="card amenity-card"><div class="icon-badge">📶</div><h3>High-Speed WiFi</h3><p>Stay connected with seamless streaming.</p></article>
+      <article class="card amenity-card"><div class="icon-badge">📺</div><h3>Smart TVs</h3><p>Entertainment at your fingertips.</p></article>
+      <article class="card amenity-card"><div class="icon-badge">🏋️</div><h3>Gym</h3><p>Well-equipped spaces for daily routines.</p></article>
+      <article class="card amenity-card"><div class="icon-badge">🧖</div><h3>Sauna</h3><p>Rejuvenating comfort, resort-style.</p></article>
+      <article class="card amenity-card"><div class="icon-badge">🪔</div><h3>Sheesha Lounge</h3><p>Elegant spaces for relaxed evenings.</p></article>
+      <article class="card amenity-card"><div class="icon-badge">🤝</div><h3>Concierge Service</h3><p>Personalized support, booking to departure.</p></article>
+      <article class="card amenity-card"><div class="icon-badge">🕒</div><h3>24/7 Support</h3><p>Always-available assistance during your stay.</p></article>
+      <article class="card amenity-card"><div class="icon-badge">🚗</div><h3>Secure Parking</h3><p>Protected arrival and departure.</p></article>
+      <article class="card amenity-card"><div class="icon-badge">🏡</div><h3>Private Terraces</h3><p>Outdoor retreats for sunrise and sunset.</p></article>
+      <article class="card amenity-card"><div class="icon-badge">🛁</div><h3>Luxury Bathrooms</h3><p>Stone finishes and spa-level comfort.</p></article>
+      <article class="card amenity-card"><div class="icon-badge">🔥</div><h3>BBQ Areas</h3><p>Perfect hosting spaces for gatherings.</p></article>
+      <article class="card amenity-card"><div class="icon-badge">👨‍👩‍👧‍👦</div><h3>Family-Friendly Spaces</h3><p>Thoughtful layouts for every age.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="alt reveal">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-media">
+        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80" alt="Ember Rentals interior" loading="lazy" decoding="async" />
+        <div class="about-badge"><strong>4+</strong><span>Years</span></div>
+      </div>
+      <div class="about-copy">
+        <p class="pill-label">Why Ember Rentals</p>
+        <h2>Where luxury <em>meets hospitality</em></h2>
+        <div class="ember-divider"></div>
+        <p>For over four years, Ember Rentals has delivered exceptional hospitality experiences across Pakistan.</p>
+        <p>Every property is personally curated for comfort, privacy, and elegance, from the moment you book until checkout.</p>
+        <p>Whether it's a family vacation, honeymoon, business trip, or weekend escape — our collection is built for unforgettable memories.</p>
+        <a href="#properties" class="btn btn-gold">Explore Properties</a>
+      </div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat"><strong>4+</strong><span>Years of Hospitality</span></div>
+      <div class="stat"><strong>6</strong><span>Major Cities</span></div>
+      <div class="stat"><strong>100+</strong><span>Luxury Properties</span></div>
+      <div class="stat"><strong>1000+</strong><span>of Happy Guests</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="leadership" class="reveal">
+  <div class="wrap">
+    <div class="section-head centered">
+      <p class="pill-label">Leadership</p>
+      <h2>Meet the <em>Founder &amp; CEO</em></h2>
+      <div class="ember-divider"><span></span></div>
+      <p>The people behind Ember Rentals' commitment to luxury, trust, and unforgettable guest experiences.</p>
+    </div>
+    <div class="leader-grid">
+      <article class="card leader-card">
+        <div class="leader-avatar" ><img style="transform: scale(1.3);" src="https://i.postimg.cc/QCTFBMHh/Yahya.jpg" alt="Yahya Ali" /></div>
+        <div class="leader-role">Founder</div>
+        <h3 class="leader-name">Yahya Ali</h3>
+        <p class="leader-bio">Founded Ember Rentals to bring five-star hospitality to Pakistan's short-stay market.</p>
+        <a class="leader-ig" href="https://www.instagram.com/yahyaalii.bnb?igsh=cDkzanoxZXJwaWQx" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          Instagram
+        </a>
+      </article>
+      <article class="card leader-card">
+        <div class="leader-avatar"><img src="https://i.postimg.cc/Bnc1ctNv/IMG-5545.jpg" alt="Hassan Gul" /></div>
+        <div class="leader-role">Chief Executive Officer</div>
+        <h3 class="leader-name">Hassan Gul</h3>
+        <p class="leader-bio">Leads operations and guest experience, ensuring every stay meets Ember's premium standard.</p>
+        <a class="leader-ig" href="https://www.instagram.com/hasssanngul/?hl=en" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          Instagram
+        </a>
+      </article>
+      <article class="card leader-card">
+        <div class="leader-avatar"><img src="https://i.postimg.cc/Bnc1ctNv/IMG-5545.jpg" alt="Zia Tufail" /></div>
+        <div class="leader-role">Chief Business Officer</div>
+        <h3 class="leader-name">Zia Tufail</h3>
+        <p class="leader-bio">Transforms the CEO's strategic vision into actionable growth, market expansion, and profitable commercial partnerships.</p>
+        <a class="leader-ig" href="https://www.instagram.com/ziaullahtufail?igsh=MWs4bDE0bjQ3cTUwMw==" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          Instagram
+        </a>
+      </article>
+      <article class="card leader-card">
+        <div class="leader-avatar"><img src="https://i.postimg.cc/Bnc1ctNv/IMG-5545.jpg" alt="Faizan" /></div>
+        <div class="leader-role">Chief Marketing Officer</div>
+        <h3 class="leader-name">Faizan</h3>
+        <p class="leader-bio">Drives brand awareness and customer engagement through innovative marketing strategies and campaigns.</p>
+        <a class="leader-ig" href="https://www.instagram.com/scalewfaizan" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          Instagram
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="alt reveal">
+  <div class="wrap">
+    <div class="section-head centered">
+      <p class="pill-label">Experience Gallery</p>
+      <h2>A glimpse into <em>Ember living</em></h2>
+      <div class="ember-divider"><span></span></div>
+    </div>
+    <div class="gallery">
+      <div class="g-item" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80" alt="Living room" loading="lazy" decoding="async"/><span class="cap">Living Rooms</span></div>
+      <div class="g-item" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=600&q=80" alt="Infinity pool" loading="lazy" decoding="async"/><span class="cap">Infinity Pools</span></div>
+      <div class="g-item" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=600&q=80" alt="Jacuzzi" loading="lazy" decoding="async"/><span class="cap">Jacuzzis</span></div>
+      <div class="g-item" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=600&q=80" alt="Mountain resort" loading="lazy" decoding="async"/><span class="cap">Mountain Resorts</span></div>
+      <div class="g-item" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80" alt="Bedroom" loading="lazy" decoding="async"/><span class="cap">Luxury Bedrooms</span></div>
+      <div class="g-item" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1533619043865-3d7e4ecab4c1?auto=format&fit=crop&w=600&q=80" alt="Skyline" loading="lazy" decoding="async"/><span class="cap">Skyline Views</span></div>
+      <div class="g-item" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=600&q=80" alt="Outdoor terrace" loading="lazy" decoding="async"/><span class="cap">Outdoor Terraces</span></div>
+      <div class="g-item" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1533760881669-80db4d7b341a?auto=format&fit=crop&w=600&q=80" alt="Farmhouse" loading="lazy" decoding="async"/><span class="cap">Farmhouses</span></div>
+      <div class="g-item" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=600&q=80" alt="Guest house" loading="lazy" decoding="async"/><span class="cap">Guest Houses</span></div>
+    </div>
+  </div>
+</section>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Image preview">
+  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close preview">✕</button>
+  <img id="lightboxImg" src="" alt="Preview" />
+</div>
+
+<section id="reviews" class="reveal">
+  <div class="wrap">
+    <div class="section-head centered">
+      <p class="pill-label">Guest Reviews</p>
+      <h2>Loved by guests <em>across Pakistan</em></h2>
+      <div class="ember-divider"><span></span></div>
+    </div>
+    <div class="review-wrap">
+      <div class="review-track" id="reviewTrack">
+        <div class="review-slide"><div class="card review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">The apartment looked even better than the photos. Every detail felt luxurious.</p>
+          <div class="reviewer"><div class="avatar">A</div><div class="reviewer-meta"><strong>Aaliya</strong>Islamabad</div></div>
+        </div></div>
+        <div class="review-slide"><div class="card review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">Our penthouse stay was unforgettable — the private pool and city views were incredible.</p>
+          <div class="reviewer"><div class="avatar">M</div><div class="reviewer-meta"><strong>Muneeb</strong>Karachi</div></div>
+        </div></div>
+        <div class="review-slide"><div class="card review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">Exceptional service from booking to checkout. We'll definitely return.</p>
+          <div class="reviewer"><div class="avatar">S</div><div class="reviewer-meta"><strong>Sana</strong>Lahore</div></div>
+        </div></div>
+        <div class="review-slide"><div class="card review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">Perfect destination for a luxury family getaway.</p>
+          <div class="reviewer"><div class="avatar">F</div><div class="reviewer-meta"><strong>Farhan</strong>Murree</div></div>
+        </div></div>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+</section>
+
+<section id="occasions" class="alt reveal">
+  <div class="wrap">
+    <div class="section-head centered">
+      <p class="pill-label">Every Occasion</p>
+      <h2>Tailored luxury for <em>every escape</em></h2>
+      <div class="ember-divider"><span></span></div>
+    </div>
+    <div class="occ-grid">
+      <div class="card occ-card"><div class="occ-icon">👨‍👩‍👧‍👦</div><span>Family Vacations</span></div>
+      <div class="card occ-card"><div class="occ-icon">💖</div><span>Romantic Getaways</span></div>
+      <div class="card occ-card"><div class="occ-icon">💍</div><span>Honeymoons</span></div>
+      <div class="card occ-card"><div class="occ-icon">💼</div><span>Business Trips</span></div>
+      <div class="card occ-card"><div class="occ-icon">🌿</div><span>Weekend Escapes</span></div>
+      <div class="card occ-card"><div class="occ-icon">🥂</div><span>Friends Gatherings</span></div>
+      <div class="card occ-card"><div class="occ-icon">🎉</div><span>Birthday Celebrations</span></div>
+      <div class="card occ-card"><div class="occ-icon">🏢</div><span>Corporate Retreats</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="why-us" class="reveal">
+  <div class="wrap">
+    <div class="section-head centered">
+      <p class="pill-label">Why Guests Choose Us</p>
+      <h2>Luxury verified. <em>Hospitality first.</em></h2>
+      <div class="ember-divider"><span></span></div>
+    </div>
+    <div class="reason-grid">
+      <div class="reason-item"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Luxury verified properties</strong><p>Each stay is handpicked for quality and design.</p></div></div>
+      <div class="reason-item"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Professional hospitality</strong><p>Warm, attentive service from booking to checkout.</p></div></div>
+      <div class="reason-item"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Prime locations</strong><p>Close to the best scenery and city highlights.</p></div></div>
+      <div class="reason-item"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Premium cleanliness</strong><p>Impeccably maintained homes, every time.</p></div></div>
+      <div class="reason-item"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><div><strong>24/7 guest support</strong><p>Friendly assistance whenever you need it.</p></div></div>
+      <div class="reason-item"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Instant booking</strong><p>Fast, secure reservations for your escape.</p></div></div>
+      <div class="reason-item"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Transparent pricing</strong><p>Clear rates in PKR, no hidden surprises.</p></div></div>
+      <div class="reason-item"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Safe and secure stays</strong><p>Comfort and trust in every location.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <div class="wrap">
+    <div class="section-head centered">
+      <p class="pill-label">Get In Touch</p>
+      <h2>Let's plan your <em>perfect stay</em></h2>
+      <div class="ember-divider"><span></span></div>
+      <p>Contact us for bookings and inquiries.</p>
+    </div>
+    <div class="card" style="max-width:700px;margin:auto;padding:2rem;text-align:center">
+      <h3>Ember Rentals</h3>
+      <a href="https://wa.me/923052367555" target="_blank" rel="noopener noreferrer"><p>📞 +92 305 236 7555</p></a>
+      <p>✉️ <a href="mailto:emberrental@gmail.com">emberrental@gmail.com</a></p>
+      <p>📍 <a href="https://maps.app.goo.gl/3rFgJJ8Cqb3i1sUo6?g_st=ic">68B building, Tycon Plaza, 3rd Floor, Food Street, Bahria Town Phase 7</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="alt reveal">
+  <div class="wrap">
+    <div class="section-head centered">
+      <p class="pill-label">FAQ</p>
+      <h2>Everything you <em>need to know</em></h2>
+      <div class="ember-divider"><span></span></div>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item"><summary>What cities do you operate in?</summary><p>We offer luxury stays in Islamabad, Rawalpindi, Lahore, Murree, Nathia Gali, and Karachi.</p></details>
+      <details class="faq-item"><summary>What types of properties are available?</summary><p>Apartments, penthouses, resorts, guest houses, glamps, and farmhouses — ten curated categories in total.</p></details>
+      <details class="faq-item"><summary>Do all properties include luxury amenities?</summary><p>Every property is verified for our premium standard; specific amenities vary and are listed on each property page.</p></details>
+      <details class="faq-item"><summary>Can I book for one night?</summary><p>Yes — most properties are available for single-night stays as well as extended bookings.</p></details>
+      <details class="faq-item"><summary>Are the properties family friendly?</summary><p>Absolutely. Many stays are designed with families in mind, with spacious, safe layouts.</p></details>
+      <details class="faq-item"><summary>Is support available throughout my stay?</summary><p>Yes, our concierge team is available 24/7 from booking through checkout.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="inquiry">
+  <div class="wrap">
+    <div class="ember-divider centered"><span></span></div>
+    <h2>Send us an Inquiry</h2>
+    <p style="font-size: 1.05rem; color: var(--muted); margin: 0 0 3rem; max-width: 700px;">Have questions about our properties or special requests? Get in touch with our team.</p>
+    
+    <div style="background: linear-gradient(135deg, rgba(201,162,78,0.08), rgba(232,206,143,0.04)); border: 1px solid var(--line); border-radius: var(--radius); padding: 3rem 2rem;">
+      <div id="inquiryStatus" style="display: none; padding: 1rem 1.2rem; border-radius: var(--radius-sm); margin-bottom: 1.2rem; font-weight: 500; text-align: center;"></div>
+      <form id="inquiryForm" method="POST">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; margin-bottom: 1.6rem;">
+          <div style="margin-bottom: 0;">
+            <label for="inquiryName" style="display: block; font-size: 0.95rem; font-weight: 500; margin-bottom: 0.6rem;">Your Name</label>
+            <input type="text" id="inquiryName" name="name" required style="width: 100%; padding: 0.9rem 1rem; background: rgba(255,255,255,0.05); border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink); font-family: var(--sans); font-size: 0.95rem;" />
+          </div>
+          <div style="margin-bottom: 0;">
+            <label for="inquiryEmail" style="display: block; font-size: 0.95rem; font-weight: 500; margin-bottom: 0.6rem;">Email Address</label>
+            <input type="email" id="inquiryEmail" name="email" required style="width: 100%; padding: 0.9rem 1rem; background: rgba(255,255,255,0.05); border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink); font-family: var(--sans); font-size: 0.95rem;" />
+          </div>
+          <div style="margin-bottom: 0;">
+            <label for="inquiryPhone" style="display: block; font-size: 0.95rem; font-weight: 500; margin-bottom: 0.6rem;">Phone Number</label>
+            <input type="tel" id="inquiryPhone" name="phone" placeholder="+92 300 1234567" style="width: 100%; padding: 0.9rem 1rem; background: rgba(255,255,255,0.05); border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink); font-family: var(--sans); font-size: 0.95rem;" />
+          </div>
+          <div style="margin-bottom: 0;">
+            <label for="inquiryCheckIn" style="display: block; font-size: 0.95rem; font-weight: 500; margin-bottom: 0.6rem;">Check-in Date</label>
+            <input type="date" id="inquiryCheckIn" name="checkin" style="width: 100%; padding: 0.9rem 1rem; background: rgba(255,255,255,0.05); border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink); font-family: var(--sans); font-size: 0.95rem;" />
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.6rem;">
+          <label for="inquiryProperty" style="display: block; font-size: 0.95rem; font-weight: 500; margin-bottom: 0.6rem;">Interested Property</label>
+          <select id="inquiryProperty" name="property" style="width: 100%; padding: 0.9rem 1rem; background: rgba(255,255,255,0.05); border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink); font-family: var(--sans); font-size: 0.95rem;">
+            <option value="">Select a property...</option>
+          </select>
+        </div>
+
+        <div style="margin-bottom: 1.6rem;">
+          <label for="inquiryMessage" style="display: block; font-size: 0.95rem; font-weight: 500; margin-bottom: 0.6rem;">Your Message</label>
+          <textarea id="inquiryMessage" name="message" placeholder="Tell us about your stay preferences, special requests, or questions..." required style="width: 100%; padding: 0.9rem 1rem; background: rgba(255,255,255,0.05); border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink); font-family: var(--sans); font-size: 0.95rem; resize: vertical; min-height: 120px;"></textarea>
+        </div>
+
+        <div style="display: none;">
+          <input type="text" name="botcheck" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+          <button type="submit" id="inquirySubmit" class="btn btn-gold" style="flex: 1;">Send Inquiry</button>
+          <a href="https://wa.me/923052367555" target="_blank" rel="noopener" class="btn btn-gold" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; text-decoration: none;">Chat on WhatsApp</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="ember-divider centered"><span></span></div>
+    <h2>Frequently Asked Questions</h2>
+    <p style="font-size: 1.05rem; color: var(--muted); margin: 0 0 3rem; max-width: 700px;">Answers to help you plan your luxury stay.</p>
+    
+    <div style="background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm); margin-bottom: 1rem; cursor: pointer;">
+      <div style="padding: 1.4rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;" class="faq-q">
+        <strong>How do I book a property?</strong><span class="faq-toggle" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">+</span>
+      </div>
+      <div class="faq-a" style="display: none; padding: 0 1.4rem 1.4rem; color: var(--muted); line-height: 1.8;">You can book directly through WhatsApp by clicking the "Book via WhatsApp" button on any property, or use our inquiry form to get personalized assistance from our team.</div>
+    </div>
+
+    <div style="background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm); margin-bottom: 1rem; cursor: pointer;">
+      <div style="padding: 1.4rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;" class="faq-q">
+        <strong>What is your cancellation policy?</strong><span class="faq-toggle" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">+</span>
+      </div>
+      <div class="faq-a" style="display: none; padding: 0 1.4rem 1.4rem; color: var(--muted); line-height: 1.8;">Cancellations made 30 days before check-in receive a full refund. Cancellations within 30 days may incur charges. Please contact us for special circumstances.</div>
+    </div>
+
+    <div style="background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm); margin-bottom: 1rem; cursor: pointer;">
+      <div style="padding: 1.4rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;" class="faq-q">
+        <strong>Are your properties pet-friendly?</strong><span class="faq-toggle" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">+</span>
+      </div>
+      <div class="faq-a" style="display: none; padding: 0 1.4rem 1.4rem; color: var(--muted); line-height: 1.8;">Many of our properties welcome pets. Please mention your furry companions when inquiring, and we'll confirm availability and any additional terms.</div>
+    </div>
+
+    <div style="background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm); margin-bottom: 1rem; cursor: pointer;">
+      <div style="padding: 1.4rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;" class="faq-q">
+        <strong>What amenities are included?</strong><span class="faq-toggle" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">+</span>
+      </div>
+      <div class="faq-a" style="display: none; padding: 0 1.4rem 1.4rem; color: var(--muted); line-height: 1.8;">Each property is unique, but most include WiFi, air conditioning, fully equipped kitchens, and premium furnishings. Check individual property details for specifics.</div>
+    </div>
+
+    <div style="background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm); margin-bottom: 1rem; cursor: pointer;">
+      <div style="padding: 1.4rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;" class="faq-q">
+        <strong>Do you offer group bookings or corporate retreats?</strong><span class="faq-toggle" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">+</span>
+      </div>
+      <div class="faq-a" style="display: none; padding: 0 1.4rem 1.4rem; color: var(--muted); line-height: 1.8;">Yes. We specialize in curating group experiences and corporate retreat packages. Contact our team with your requirements for a custom proposal.</div>
+    </div>
+
+    <div style="background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm); margin-bottom: 1rem; cursor: pointer;">
+      <div style="padding: 1.4rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;" class="faq-q">
+        <strong>How early should I book?</strong><span class="faq-toggle" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">+</span>
+      </div>
+      <div class="faq-a" style="display: none; padding: 0 1.4rem 1.4rem; color: var(--muted); line-height: 1.8;">Peak seasons (holidays, summer) can book up 2-3 months in advance. We recommend booking at least 2-4 weeks ahead for standard dates.</div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta reveal">
+  <div class="wrap">
+    <p class="pill-label" style="justify-content:center;display:flex;">Your Next Escape</p>
+    <h2>Your next luxury escape <em>starts here.</em></h2>
+    <p>Book unforgettable stays in Pakistan's finest apartments, penthouses, resorts, glamps, guest houses, and farmhouses.</p>
+    <div class="btn-row">
+      <a href="#properties" class="btn btn-gold">Book Your Luxury Stay</a>
+      <a href="#destinations" class="btn btn-ghost">Browse All Properties</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#home" class="brand" aria-label="Ember Rentals home">
+          <a href="#home" class="brand" aria-label="Ember Rentals home">
+        <span class="brand-mark" style=" background: url('https://i.postimg.cc/G3fr77Yj/Chat-GPT-Image-Jul-9-2026-01-58-40-AM.png') center/contain no-repeat;">
+        </span>
+        <span>Ember Rentals</span>
+      </a>
+        </a>
+        <p>Pakistan's finest collection of luxury apartments, penthouses, resorts, glamps, and farmhouses. Handpicked for unforgettable stays.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/ember.rentals" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <!--
+          <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h-2a5 5 0 0 0-5 5v2H6v4h2v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1h3z"/></svg></a>
+        -->
+          <a href="https://wa.me/923052367555" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#properties">Properties</a></li>
+          <li><a href="#leadership">Leadership</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#properties">Book a Stay</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col" id="contact-footer">
+        <h4>Contact</h4>
+        <ul class="footer-contact">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 3a2 2 0 0 1-.4 2.1L8 10a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.4c1 .4 2 .6 3 .7a2 2 0 0 1 1.7 2z"/></svg><a href="https://wa.me/923052367555">+92 305 2367555</a></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg><a href="mailto:emberrental@gmail.com">emberrental@gmail.com</a></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.5 7-11.5A7 7 0 0 0 5 9.5C5 14.5 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg><a href="https://maps.app.goo.gl/3rFgJJ8Cqb3i1sUo6?g_st=ic"><span>68B building, Tycon Plaza, 3rd Floor, Food Street, Bahria Town Phase 7</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Ember Rentals. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#contact">Support</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="quick-contact">
+  <a href="https://wa.me/923052367555" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.34 5L2 22l5.2-1.36a9.94 9.94 0 0 0 4.84 1.24h.01c5.5 0 9.96-4.46 9.96-9.96C22 6.46 17.54 2 12.04 2zm0 18.2h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.27-4.38c0-4.55 3.7-8.25 8.26-8.25 2.2 0 4.28.86 5.84 2.42a8.2 8.2 0 0 1 2.42 5.84c0 4.55-3.7 8.25-8.26 8.25zm4.53-6.18c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.13-.17.24-.64.8-.78.96-.14.17-.29.19-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.73 2.64 4.2 3.7.59.25 1.05.4 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+  </a>
+  <a href="https://www.instagram.com/ember.rentals" target="_blank" rel="noopener" aria-label="Message on Instagram">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07zM12 0C8.74 0 8.33.01 7.05.07c-1.28.06-2.15.26-2.91.56-.79.31-1.46.72-2.13 1.38C1.35 2.67.94 3.34.63 4.13.33 4.9.13 5.77.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.28.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13.66.66 1.33 1.07 2.12 1.38.76.3 1.63.5 2.91.56 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c1.28-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.13-1.38.66-.66 1.07-1.33 1.38-2.13.3-.76.5-1.63.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.28-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.13A5.88 5.88 0 0 0 19.86.63c-.76-.3-1.63-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zm0 10.16A4 4 0 1 1 16 12a4 4 0 0 1-4 4zm6.41-10.4a1.44 1.44 0 1 1-1.44-1.44 1.44 1.44 0 0 1 1.44 1.44z"/></svg>
+  </a>
+</div>
+
+<script>
+  // Mobile Menu
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  
+  navToggle.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
+  
+  document.addEventListener('click', (e) => {
+    if (!mobileMenu.contains(e.target) && !navToggle.contains(e.target)) {
+      mobileMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Scroll Reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Lightbox
+  function openLightbox(el) {
+    document.getElementById('lightboxImg').src = el.querySelector('img').src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() { 
+    document.getElementById('lightbox').classList.remove('open'); 
+  }
+  document.getElementById('lightbox').addEventListener('click', (e) => {
+    if (e.target.id === 'lightbox') closeLightbox();
+  });
+
+  // Review Slider
+  const track = document.getElementById('reviewTrack');
+  const dots = document.getElementById('dots');
+  const reviewWrap = document.querySelector('.review-wrap');
+  const slideCount = track.children.length;
+  let current = 0;
+  let interval;
+
+  for (let i = 0; i < slideCount; i++) {
+    const d = document.createElement('button');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', `Go to slide ${i + 1}`);
+    d.addEventListener('click', () => goTo(i));
+    dots.appendChild(d);
+  }
+
+  function goTo(i) {
+    current = i;
+    track.style.transform = `translateX(-${i * 100}%)`;
+    dots.querySelectorAll('.dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
+  }
+
+  function startSlider() {
+    interval = setInterval(() => goTo((current + 1) % slideCount), 5500);
+  }
+  
+  function stopSlider() {
+    clearInterval(interval);
+  }
+
+  startSlider();
+  reviewWrap.addEventListener('mouseenter', stopSlider);
+  reviewWrap.addEventListener('mouseleave', startSlider);
+
+  // Global Keyboard Shortcuts
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeLightbox();
+      if(mobileMenu.classList.contains('open')) {
+        mobileMenu.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+    }
+  });
+
+  // ===== DYNAMIC PROPERTIES FROM GOOGLE SHEET =====
+  const CONFIG = {
+    WEB3FORMS_ACCESS_KEY: "14c583bd-7044-4407-a5f1-a69ef6c85ecf",
+    PROPERTIES_SHEET_URL: "https://api.sheetbest.com/sheets/d591ec86-b52d-4d32-9163-4e0b05115fa7",
+    WHATSAPP_PHONE: "923052367555" // Default WhatsApp number for inquiries
+  };
+
+  // ============ FALLBACK HARDCODED PROPERTIES ============
+  // Used only if Google Sheet fetch fails. Update at: https://sheet.best
+  const FALLBACK_PROPERTIES = [
+    {
+      title: "1 Bedroom Luxury Apartment",
+      price: "From PKR 50,000 / night",
+      desc: "Contemporary interiors with skyline views and curated amenities.",
+      image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80",
+      amenity1: "WiFi",
+      amenity2: "Smart TV"
+    },
+    {
+      title: "2 Bedroom Luxury Apartment",
+      price: "From PKR 65,000 / night",
+      desc: "Spacious layouts for families and elevated city escapes.",
+      image: "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=700&q=80",
+      amenity1: "Kitchen",
+      amenity2: "Terrace"
+    },
+    {
+      title: "3 Bedroom Luxury Apartment",
+      price: "From PKR 85,000 / night",
+      desc: "Ideal for multi-generational stays with premium finishes.",
+      image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=80",
+      amenity1: "Parking",
+      amenity2: "Concierge"
+    },
+    {
+      title: "Luxury Penthouse",
+      price: "From PKR 115,000 / night",
+      desc: "Panoramic views, rooftop terraces, and bespoke touches.",
+      image: "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=700&q=80",
+      amenity1: "Skyline View",
+      amenity2: "Terrace"
+    },
+    {
+      title: "Private Pool Penthouse",
+      price: "From PKR 150,000 / night",
+      desc: "Exclusive leisure with a private pool and sunset views.",
+      image: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=700&q=80",
+      amenity1: "Private Pool",
+      amenity2: "Lounge"
+    },
+    {
+      title: "Luxury Resort",
+      price: "From PKR 165,000 / night",
+      desc: "Landscaped gardens, spa-style wellness, and fine dining.",
+      image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=700&q=80",
+      amenity1: "Garden",
+      amenity2: "Dining"
+    },
+    {
+      title: "Private Jacuzzi Resort",
+      price: "From PKR 185,000 / night",
+      desc: "Private wellness spaces set in picturesque surroundings.",
+      image: "https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=700&q=80",
+      amenity1: "Jacuzzi",
+      amenity2: "Mountain View"
+    },
+    {
+      title: "Luxury Guest House",
+      price: "From PKR 60,000 / night",
+      desc: "Boutique stays with thoughtful service and cozy comfort.",
+      image: "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=700&q=80",
+      amenity1: "Ensuite Bath",
+      amenity2: "Courtyard"
+    },
+    {
+      title: "Luxury Glamp",
+      price: "From PKR 75,000 / night",
+      desc: "Elevated outdoor living with premium bedding and fire pits.",
+      image: "https://images.unsplash.com/photo-1533760881669-80db4d7b341a?auto=format&fit=crop&w=700&q=80",
+      amenity1: "Stargazing",
+      amenity2: "Fire Pit"
+    },
+    {
+      title: "Luxury Farmhouse",
+      price: "From PKR 95,000 / night",
+      desc: "Private countryside living with generous, refined spaces.",
+      image: "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=700&q=80",
+      amenity1: "Private Garden",
+      amenity2: "BBQ"
+    }
+  ];
+
+  // ============ LOAD PROPERTIES FROM GOOGLE SHEET ============
+  // Tries to fetch live data from Sheet.best; falls back to hardcoded if unavailable
+  async function loadProperties() {
+    let properties = FALLBACK_PROPERTIES;
+    
+    try {
+      const response = await fetch(CONFIG.PROPERTIES_SHEET_URL);
+      if (response.ok) {
+        const data = await response.json();
+        if (data && data.length > 0) {
+          properties = data;
+          console.log('✓ Loaded', properties.length, 'properties from Google Sheet');
+        }
+      }
+    } catch (e) {
+      console.warn('⚠ Could not fetch from Google Sheet, using fallback properties:', e.message);
+    }
+    
+    renderProperties(properties);
+    populatePropertyDropdown(properties);
+  }
+
+  // ============ RENDER PROPERTY CARDS ============
+  function renderProperties(properties) {
+    const propGrid = document.getElementById('propGrid');
+    propGrid.innerHTML = '';
+    
+    properties.forEach(prop => {
+      const whatsappText = `Hi Ember Rentals, I'd like to inquire about the ${prop.title}`;
+      const waLink = `https://wa.me/${CONFIG.WHATSAPP_PHONE}?text=${encodeURIComponent(whatsappText)}`;
+      
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="prop-media"><img src="${prop.image}" alt="${prop.title}" loading="lazy" decoding="async"/></div>
+        <div class="prop-body">
+          <div class="prop-title">${prop.title}</div>
+          <div class="prop-price">${prop.price}</div>
+          <p class="prop-desc">${prop.desc}</p>
+          <div class="prop-tags">
+            <span>${prop.amenity1 || 'Premium'}</span>
+            <span>${prop.amenity2 || 'Luxury'}</span>
+          </div>
+          <a href="${waLink}" target="_blank" rel="noopener" class="btn btn-gold" style="display: inline-block; margin-top: 1rem; padding: 0.6rem 1.3rem; border-radius: 999px; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; background: linear-gradient(135deg, var(--gold), var(--gold-2)); color: var(--bg); width: 100%; text-align: center;">Book via WhatsApp</a>
+        </div>
+      `;
+      propGrid.appendChild(card);
+    });
+  }
+
+  // ============ POPULATE INQUIRY FORM DROPDOWN ============
+  function populatePropertyDropdown(properties) {
+    const propertySelect = document.getElementById('inquiryProperty');
+    if (!propertySelect) return;
+    
+    // Clear existing options (keep placeholder)
+    propertySelect.innerHTML = '<option value="">Select a property...</option>';
+    
+    // Add options from live properties
+    properties.forEach(prop => {
+      const option = document.createElement('option');
+      option.value = prop.title;
+      option.textContent = prop.title;
+      propertySelect.appendChild(option);
+    });
+  }
+
+  // Load properties on page ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loadProperties);
+  } else {
+    loadProperties();
+  }
+
+  const inquiryForm = document.getElementById('inquiryForm');
+  if (inquiryForm) {
+    const statusBox = document.getElementById('inquiryStatus');
+    const submitBtn = document.getElementById('inquirySubmit');
+
+    inquiryForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (inquiryForm.botcheck.value) return;
+
+      if (CONFIG.WEB3FORMS_ACCESS_KEY === "YOUR_WEB3FORMS_ACCESS_KEY_HERE") {
+        statusBox.textContent = "Form isn't connected yet. Add your Web3Forms access key in the config to enable email sending.";
+        statusBox.style.display = "block";
+        statusBox.style.background = "rgba(244, 67, 54, 0.15)";
+        statusBox.style.border = "1px solid rgba(244, 67, 54, 0.3)";
+        statusBox.style.color = "#ff7961";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+
+      const formData = new FormData(inquiryForm);
+      formData.append("access_key", CONFIG.WEB3FORMS_ACCESS_KEY);
+      formData.append("subject", "New Ember Rentals Inquiry");
+      formData.append("from_name", "Ember Rentals Website");
+
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: formData
+        });
+        const result = await res.json();
+
+        if (result.success) {
+          statusBox.textContent = "Thank you! Your inquiry has been sent. We'll be in touch shortly.";
+          statusBox.style.display = "block";
+          statusBox.style.background = "rgba(76, 175, 80, 0.15)";
+          statusBox.style.border = "1px solid rgba(76, 175, 80, 0.3)";
+          statusBox.style.color = "#90ee90";
+          inquiryForm.reset();
+        } else {
+          throw new Error(result.message || "Something went wrong.");
+        }
+      } catch (err) {
+        statusBox.textContent = "Couldn't send your inquiry. Please try WhatsApp instead.";
+        statusBox.style.display = "block";
+        statusBox.style.background = "rgba(244, 67, 54, 0.15)";
+        statusBox.style.border = "1px solid rgba(244, 67, 54, 0.3)";
+        statusBox.style.color = "#ff7961";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Inquiry";
+      }
+    });
+  }
+
+  // ===== FAQ Toggle =====
+  const faqItems = document.querySelectorAll('#faq > .wrap > div[style*="background: var(--panel)"]');
+  faqItems.forEach(item => {
+    const question = item.querySelector('.faq-q');
+    question.addEventListener('click', () => {
+      const answer = item.querySelector('.faq-a');
+      const toggle = item.querySelector('.faq-toggle');
+      if (answer.style.display === 'none') {
+        answer.style.display = 'block';
+        toggle.textContent = '-';
+      } else {
+        answer.style.display = 'none';
+        toggle.textContent = '+';
+      }
+    });
+  });
+</script>
+</body>
+</html>
